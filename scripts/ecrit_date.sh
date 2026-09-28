@@ -7,7 +7,7 @@ while read -r fichier; do
 	fichier3=$(echo $fichier2 |sed -r 's/__/ /')
 	date=$(echo $fichier3 |awk '{print $1}'|sed -r 's/([0-9]*)_([0-9]*)_([0-9]*)/\3\/\2\/\1/')
 	heure=$(echo $fichier3 |awk '{print $2}'|sed -r 's/([0-9]*)_([0-9]*)/\1:\2/')
-	res=postproc_images/$(printf "%05d" $count)
+	res=postproc_images/$(printf "%05d" $count)".jpg"
 	echo $res
 	convert $fichier -pointsize 20 -fill white -draw "text 0,20 '$date $heure'" $res
 	count=$(expr $count + 1)
