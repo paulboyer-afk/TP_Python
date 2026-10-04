@@ -149,3 +149,4 @@ scripts/get_index.sh $1 $2 $3 $4 |scripts/extract_url.sh |scripts/telecharge_img
 On a pu tester tous ces scripts, ainsi que la commande `ffmpeg`, pour produire une vidéo. La totalité des images prenait trop de temps à télécharger, donc nous n'avons utiliser qu'une partie de celle-ci. La vidéo était donc un peu courte.
 
 Pour les couleurs, nous avons utilisé un autre gradient, plus lumineux: `soleil_gradient.jpg`.
+Le script `colorize.sh` permet de produire une version colorisée des images de `postproc_images` dans un autre dossier `postproc_images2`.
