@@ -2,7 +2,7 @@
 
 ## Introduction
 
-__Auteur:__ **Bilal Bouamer** et **Paul Boyer**
+__Auteurs:__ **Bilal Bouamer** et **Paul Boyer**
 
 Voici le rapport du TP2 des outils du logiciel libre pour l'ingénieur.
 La plupart des scripts sont dans le répertoire `scripts/` et sont à appeler dans le répertoire contenant ce rapport.
