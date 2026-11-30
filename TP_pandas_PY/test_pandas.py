@@ -476,12 +476,14 @@ def localiser_données(df):
             color='blue', linewidth=2, marker='x',
             transform=ccrs.Geodetic(),
             )
-    """
+    
     for station in commune_station:
-        plt.text(station["lon"]+0.05, station["lat"] , station["name"],
+        plt.text(station["lon"]+0.05, 
+                station["lat"] , station["name"],
                 horizontalalignment='left',
-                transform=ccrs.Geodetic())
-    """
+                transform=ccrs.Geodetic(),
+                fontsize=5)
+    
     plt.show()
 
     return 
