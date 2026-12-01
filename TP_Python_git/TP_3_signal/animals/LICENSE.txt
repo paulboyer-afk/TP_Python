@@ -1,0 +1,5 @@
+The sounds you will find in these subdirectories directly come from ESC-50 dataset. The ESC-50 dataset is a collection of 2000 environmental audio recordings organized into 50 classes, with each class containing 40 recordings. The sounds are diverse and cover various categories such as animals, natural sounds, human sounds, and more.
+
+You can know more about ESC-50 on their website https://github.com/karolpiczak/ESC-50
+
+The only modification we did was to convert the wav files into ogg using ffmpeg.
