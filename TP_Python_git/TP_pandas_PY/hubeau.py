@@ -1,4 +1,4 @@
-# coding: utf-8
+ # coding: utf-8
 
 """
 Interface python avec l'API Hubeau © 2025 by Jeremy Fix is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/ 
@@ -200,29 +200,6 @@ def define_client_api(client):
     return client_api
 
 
-class Ecoulement:
-    """
-    Interface to the Hubeau API for Ecoulement des cours d'eau
-
-    https://hubeau.eaufrance.fr/page/api-ecoulement
-
-    It offers the 4 endpoints :
-        - stations
-        - observations,
-        - campagnes,
-    """
-    def __init__(self):
-
-        base_url = "https://hubeau.eaufrance.fr/api/v1/ecoulement"
-        self.clients = {
-                "stations": Hubeau(base_url=base_url, suffix="stations", begin_time_field="date_observation_min", end_time_field="date_observation_max"),
-                "observations": Hubeau(base_url=base_url, suffix="observations", begin_time_field="date_observation_min", end_time_field="date_observation_max"),
-                "campagnes": Hubeau(base_url=base_url, suffix="campagnes", begin_time_field="date_campagne_min", end_time_field="date_campagne_max"),
-        }
-                
-        for k, v in self.clients.items():
-            setattr(self, k, define_client_api(v))
-
 class Hydrobiologie:
     """
     Interface to the Hubeau API for hydrobiology/taxons
@@ -317,3 +294,37 @@ class Poisson:
                 
         for k, v in self.clients.items():
             setattr(self, k, define_client_api(v))
+
+
+class Ecoulement:
+    """
+    Interface to the Hubeau API for Ecoulement des cours d'eau
+
+    https://hubeau.eaufrance.fr/page/api-ecoulement
+
+    It offers the 4 endpoints :
+        - stations
+        - observations,
+        - campagnes,
+    """
+    def __init__(self):
+
+        base_url = "https://hubeau.eaufrance.fr/api/v1/ecoulement"
+        self.clients = {
+                "stations": Hubeau(base_url=base_url, suffix="stations", begin_time_field="date_observation_min", end_time_field="date_observation_max"),
+                "observations": Hubeau(base_url=base_url, suffix="observations", begin_time_field="date_observation_min", end_time_field="date_observation_max"),
+                "campagnes": Hubeau(base_url=base_url, suffix="campagnes", begin_time_field="date_campagne_min", end_time_field="date_campagne_max"),
+        }
+                
+        for k, v in self.clients.items():
+            setattr(self, k, define_client_api(v))
+
+def carte_donnee():
+
+    ecoulement = Ecoulement()
+    ecoulement.stations(year=2024, code_region=[75], size=5)
+    return
+
+
+if __name__ == "__main__" :
+    carte_donnee()
